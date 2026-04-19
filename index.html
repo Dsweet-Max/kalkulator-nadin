@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Teknik Elektro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator-card">
+        <h1>Kalkulator Nadin </h1>
+        <p class="subtitle">Hitung nilai ekuivalen komponen listrik</p>
+        <p class="subtitle">by Nadin</p>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="setMode('R', this)">Resistansi (R)</button>
+            <button class="tab-btn" onclick="setMode('C', this)">Kapasitansi (C)</button>
+            <button class="tab-btn" onclick="setMode('L', this)">Induktansi (L)</button>
+        </div>
+
+        <div class="input-group">
+            <label id="label-input" for="values">Nilai Komponen (<span id="unit-label">Ohm - Ω</span>)</label>
+            <input type="text" id="values" placeholder="Contoh: 10, 20, 30" autocomplete="off">
+            <p class="help-text">Gunakan koma (,) untuk memisahkan antar nilai</p>
+        </div>
+
+        <div class="input-group">
+            <label for="connection-type">Jenis Rangkaian</label>
+            <select id="connection-type">
+                <option value="seri">Seri</option>
+                <option value="paralel">Paralel</option>
+            </select>
+        </div>
+
+        <button class="calc-btn" onclick="calculate()">Hitung Sekarang</button>
+        
+        <div id="error-message" class="error-msg">Input tidak valid!</div>
+
+        <div class="result-area">
+            <div class="result-title">Nilai Total (<span id="result-type">Resistansi</span>)</div>
+            <div class="result-value" id="result-display">0.00 <span id="result-unit">Ω</span></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
